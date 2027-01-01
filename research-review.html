@@ -120,6 +120,7 @@
   footer{background:var(--navy-dark);color:#c9dbe8;padding:36px 0;font-size:.92rem}
   footer a{color:#fff;text-decoration:none}
   footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.hp-field{position:absolute!important;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;}
 </style>
 </head>
 <body>
@@ -242,7 +243,8 @@
           <textarea id="r-msg" name="message" placeholder="A surname, a place, a grandparent's name, and anything you have already found." required></textarea>
         </div>
         <input type="hidden" name="interest" value="Research Review">
-        <button type="submit" class="btn-submit" id="reviewBtn">Request my $99 Research Review</button>
+        <div class="hp-field" aria-hidden="true"><label for="r-company-url">Leave this field empty</label><input type="text" id="r-company-url" name="company_url" tabindex="-1" autocomplete="off"></div>
+      <button type="submit" class="btn-submit" id="reviewBtn">Request my $99 Research Review</button>
         <div id="reviewError" class="form-error">Something went wrong. Please email me directly at <a href="mailto:info@lineagestudio.org">info@lineagestudio.org</a>.</div>
         <p class="fineprint">The $99 is credited toward whichever project you go ahead with, the research or the book. Research and book projects are quoted and billed separately. Your details are used only to reply to you.</p>
       </form>
@@ -295,6 +297,7 @@ function submitReview(event) {
     email:        emailVal,
     interest:     'Research Review',
     message:      form.querySelector('[name="message"]').value.trim(),
+    company_url:  (form.querySelector('[name="company_url"]') || {value:''}).value.trim(),
     phone:        form.querySelector('[name="phone"]').value.trim(),
     starting_point: form.querySelector('[name="starting_point"]').value,
     source:       'Research Review Page',
